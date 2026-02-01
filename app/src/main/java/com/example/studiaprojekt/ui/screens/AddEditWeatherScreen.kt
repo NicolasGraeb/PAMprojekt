@@ -4,6 +4,7 @@ import android.Manifest
 import android.widget.Toast
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -59,7 +60,7 @@ fun AddEditWeatherScreen(
                 title = { Text(if (recordId == -1L) "Dodaj rekord" else "Edytuj rekord") },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
-                        Text("Anuluj")
+                        Icon(Icons.Default.ArrowBack, contentDescription = "Wstecz")
                     }
                 }
             )
@@ -133,42 +134,6 @@ fun AddEditWeatherScreen(
                             Text("Pobierz pogodę dla współrzędnych")
                         }
                     } else {
-                        OutlinedTextField(
-                            value = locationName,
-                            onValueChange = { locationName = it },
-                            label = { Text("Nazwa miasta (opcjonalnie)") },
-                            modifier = Modifier.fillMaxWidth(),
-                            singleLine = true,
-                            placeholder = { Text("Pozostaw puste, aby użyć GPS") }
-                        )
-                    }
-                }
-            }
-            
-            if (recordId == -1L) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    if (!useCoordinates) {
-                        Button(
-                            onClick = {
-                                if (locationName.isNotEmpty()) {
-                                    scope.launch {
-                                        viewModel.fetchWeatherByCity(locationName, note)
-                                        onNavigateBack()
-                                    }
-                                } else {
-                                    Toast.makeText(context, "Podaj nazwę miasta", Toast.LENGTH_SHORT).show()
-                                }
-                            },
-                            modifier = Modifier.weight(1f)
-                        ) {
-                            Text("Pobierz z miasta")
-                        }
-                    }
-                    
-                    if (!useCoordinates) {
                         Button(
                             onClick = {
                                 if (locationPermissionState.status is PermissionStatus.Granted) {
@@ -196,7 +161,7 @@ fun AddEditWeatherScreen(
                                     locationPermissionState.launchPermissionRequest()
                                 }
                             },
-                            modifier = Modifier.weight(1f),
+                            modifier = Modifier.fillMaxWidth(),
                             enabled = !isLoadingLocation
                         ) {
                             if (isLoadingLocation) {

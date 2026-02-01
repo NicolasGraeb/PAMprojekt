@@ -13,6 +13,17 @@
 9. [Nawigacja](#nawigacja)
 10. [Konfiguracja i zależności](#konfiguracja-i-zależności)
 
+### Zrzuty ekranu
+
+<p align="center">
+  <img src="pobrane.png" width="280" alt="Ekran 1" />
+  <img src="pobrane1.png" width="280" alt="Ekran 2" />
+</p>
+<p align="center">
+  <img src="pobrane2.png" width="280" alt="Ekran 3" />
+  <img src="pobrane3.png" width="280" alt="Ekran 4" />
+</p>
+
 ---
 
 ## Wprowadzenie
